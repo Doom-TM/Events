@@ -547,27 +547,6 @@ section>h2+.cuph{margin-top:4px}
   </div>
   <div class="rotbar" aria-hidden="true"><i id="rotfill"></i></div>
  </div>
- <div class="about">
-  <article class="ab ab1">
-   <span class="abk">Willkommen</span>
-   <h2>Herzlich willkommen!</h2>
-   <p>Hinter Beetwinn TV steckt ein Gamer und Streamer, der seit April 2021 live auf Twitch ist. Für ihn bringt das Streamen zwei Dinge zusammen: Videospiele und Zeit mit anderen Menschen.</p>
-   <div class="abl"><button class="btn sc" data-go="1">BSMC-Ranglisten ›</button><button class="btn sc" data-go="2">BOTM-Ranglisten ›</button><button class="btn sc" data-go="3">1 vs 1 Showdown ›</button></div>
-  </article>
-  <article class="ab ab2">
-   <span class="abk">Gemeinsam spielen</span>
-   <h2>Abwechslungsreiche Streams</h2>
-   <p>Im Stream laufen Rennspiele wie Trackmania und Shooter wie Battlefield oder Counter-Strike. Am liebsten wird mit den Zuschauern zusammen gespielt, ob als Mitspieler oder als ganzes Squad. Was gespielt wird, entscheiden Streamer und Community nach Lust und Laune, ausgeschlossen ist kein Spiel.</p>
-   <div class="abt"><span>Racing</span><span>FPS</span><span>Community-Games</span></div>
-  </article>
-  <article class="ab ab3">
-   <span class="abk">Mehr als nur Gaming</span>
-   <h2>Hier zählt die Community</h2>
-   <div class="abn"><b>01</b><div><h3>Warum er streamt</h3><p>Er möchte seine Begeisterung teilen und eine Gemeinschaft aufbauen, in der Zusammenhalt, Humor und Kreativität zählen. Ein aktiver Chat und viele Zuschauer sind dabei das Schönste.</p></div></div>
-   <div class="abn"><b>02</b><div><h3>Was den Kanal besonders macht</h3><p>Zuschauer sind Teil des Ganzen: bei Community-Events wie BSMC, BOTM und dem 1 vs 1 Showdown, bei Challenges und im Chat. Eigene Community-Memes und eine bunte Community machen den Kanal zu einem offenen Ort.</p></div></div>
-   <a class="btn pr abd" href="https://discord.gg/kmZV3YsBSz" target="_blank" rel="noopener"><i class="fa-brands fa-discord" aria-hidden="true"></i>Discord beitreten</a>
-  </article>
- </div>
 </section>
 
 <style>
@@ -901,15 +880,6 @@ tr.gap td{text-align:center;color:var(--mu);padding:0;line-height:1.2}
   <button class="btn pr ths-ok" id="thsok">Fertig</button>
  </div>
 </div>
-<footer class="foot"><div class="fl"><span>© BeetwinnTV</span><a href="https://beetwinn.tv/" target="_blank" rel="noopener">beetwinn.tv</a><button class="imprb" id="imprb" aria-expanded="false" aria-controls="impr"><b aria-hidden="true">§</b>Impressum anzeigen<span aria-hidden="true">›</span></button></div>
-<div class="impr" id="impr" hidden>
- <h2>Impressum</h2>
- <div class="imprg">
-  <div><h3>Anschrift</h3><p>BeetwinnTV<br>c/o COCENTER<br>Koppoldstr. 1<br>86551 Aichach</p></div>
-  <div><h3>Kontakt</h3><p>Für Businessanfragen:<br><a href="mailto:beetwinntv@web.de">beetwinntv@web.de</a></p></div>
-  <div><h3>Umsatzsteuer</h3><p>BeetwinnTV ist Kleinunternehmer im Sinne von § 19 UStG. Deshalb wird keine Umsatzsteuer ausgewiesen.</p></div>
- </div>
-</div></footer>
 <div id="modal"></div>
 <script>
 {
@@ -1568,9 +1538,6 @@ setTimeout(function(){try{var i=document.querySelector(".soc i"),c=i?getComputed
  var acc=0,cur=null;setInterval(function(){if(document.hidden)return;var th=document.documentElement.getAttribute("data-th"),c=C[th];if(!c)return;if(th!==cur){cur=th;acc=0;c.nx=300}
   acc+=100;if(acc<(c.nx||1000))return;acc=0;c.nx=c.rnd();var box=fx.querySelector(c.s);if(box&&box.querySelectorAll(".pe,.col,.fly,.ash").length<c.max)c.make(box)},100);
 })();
-/* Impressum unten aufklappen */
-(function(){var b=document.getElementById("imprb"),p=document.getElementById("impr");if(!b||!p)return;
- b.addEventListener("click",function(){var o=p.hidden;p.hidden=!o;b.setAttribute("aria-expanded",String(o));b.childNodes[1].nodeValue=o?"Impressum schließen":"Impressum anzeigen";if(o)p.scrollIntoView({behavior:"smooth",block:"nearest"})})})();
 }
 </script>
 </body>
