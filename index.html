@@ -956,7 +956,7 @@ var topAu=Object.keys(au).sort(function(a,b){return au[b]-au[a]});
 var bestAu=topAu.filter(function(a){return au[a]===au[topAu[0]]});
 /* Wechselndes Info-Kästchen: alle 10 Sekunden die nächste Info, weiße Leiste zeigt die Zeit */
 var RPAUSE=false;
-var ROT=[[L.length,"BSMC-Editionen"],[nMaps,"BSMC-Maps gebaut"],[BOTMRAW.length,"BOTM-Maps gebaut"],["SDS","Showdown-Staffeln"],[2027,"kommt Showdown-Staffel 3"],[TL.length,"Spieler in den BSMC-Ranglisten"],["SDN","Spieler beim 1 vs 1 Showdown"],[BOTMT.length,"Spieler in der BOTM-Gesamtwertung"],].concat(L.length<7?[["Dez 2026","BSMC 7 steht an"]]:[]).concat([["DUE","Duelle im 1 vs 1 Showdown gespielt"],["TOPB",""]]),ri=0,rt=null;
+var ROT=[[L.length,"BSMC-Editionen"],[nMaps,"BSMC-Maps gebaut"],[BOTMRAW.length,"BOTM-Maps gebaut"],["SDS","Showdown-Staffeln"],[2027,"kommt Showdown-Staffel 3"],[TL.length,"Spieler in den BSMC-Ranglisten"],["SDN","Spieler beim 1 vs 1 Showdown"],].concat(L.length<7?[["Dez 2026","BSMC 7 steht an"]]:[]).concat([["DUE","Duelle im 1 vs 1 Showdown gespielt"],["TOPB",""]]),ri=0,rt=null;
 var RMO=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 function rotShow(i){ri=(i+ROT.length)%ROT.length;var x=ROT[ri];if(x[0]==="SDN")x=[SDT?SDT.length:"–",x[1]];if(x[0]==="SDS")x=[Object.keys(SD).length,x[1]];if(x[0]==="CLN")x=[CLUB?Object.keys(CLUB).length:"–",x[1]];
  if(x[0]==="DUE"){var dn=0;[1,2].forEach(function(s){SS[s].f.concat([SS[s].fin]).forEach(function(B){B.r.concat([[B.p3]]).forEach(function(row){row.forEach(function(m){if(m.a&&m.b&&m.w)dn++})})})});x=[dn,x[1]]}
@@ -1048,7 +1048,7 @@ function renderB(){
  if(tab===0){
   h='<div class="grid one"><section><h2>Aktuelle Gesamtwertung, alle '+TL.length+' Spieler</h2>'+fullTable()+'</section></div>';
  }else if(tab===L.length+1){h='<div class="soon"><b>'+(L.length+1)+'</b><span class="sbig">'+(L.length+1===7?(Date.now()<Date.UTC(2026,11,10,23)?"BSMC 7 findet heute, am 10.12.2026, statt. Die Bauphase startet um 20 Uhr.":"BSMC 7 wurde am 10.12.2026 gespielt."):"BSMC "+(L.length+1)+" kommt bald.")+'</span><br>Die Rangliste und die Maps erscheinen hier, sobald die Edition gespielt ist.</div>'}
- else{var C=cupOf(tab);h='<div class="grid"><section><h2>BSMC '+tab+', Top 10</h2>'+cupBox("Cup-Ergebnisse"+(C.date?" ("+C.date+")":""),C.cup,"So läuft der Cup: Alle Maps dieser Edition werden live im Stream direkt nacheinander gefahren. In jeder Runde sammelt man Punkte. Wer genug Punkte hat, wird Finalist, und wer als Finalist eine Runde gewinnt, ist Gewinner. Alle anderen stehen mit ihren gesammelten Punkten in der Liste. So sah die Top 10 am Ende des Cups aus.")+cupBox("Nach einer Woche"+(C.wdate?" ("+C.wdate+")":""),C.week,"Die Punkte aller Maps dieser Edition zusammengerechnet, genau eine Woche nach dem Cup, als Beetwinn sich die Maps im Stream angeschaut hat.")+'</section><section><h2>Maps</h2>'+maps(tab-1,false)+'</section></div>'}
+ else{var C=cupOf(tab);h='<div class="grid"><section><h2>BSMC '+tab+', Top 10</h2>'+cupBox("Cup-Ergebnisse"+(C.date?" ("+C.date+")":""),C.cup,"So läuft der Cup: Alle Maps dieser Edition werden live im Stream direkt nacheinander gefahren. In jeder Runde sammelt man Punkte. Wer genug Punkte hat, wird Finalist, und wer als Finalist eine Runde gewinnt, ist Gewinner. Alle anderen stehen mit ihren gesammelten Punkten in der Liste. So sah die Top 10 am Ende des Cups aus.")+(C.hunt?cupBox("Hunt-Phase läuft, aktueller Stand",L[tab-1],"Die Hunt-Phase läuft noch, die Punkte können sich also ändern. Sobald sie beendet wird, steht hier das feste Ergebnis nach einer Woche."):cupBox("Nach einer Woche"+(C.wdate?" ("+C.wdate+")":""),C.week,"Die Punkte aller Maps dieser Edition zusammengerechnet, genau eine Woche nach dem Cup, als Beetwinn sich die Maps im Stream angeschaut hat."))+'</section><section><h2>Maps</h2>'+maps(tab-1,false)+'</section></div>'}
  $("view").innerHTML=h;
 }
 
@@ -1253,9 +1253,9 @@ function profile(n){
   body+=pfd("pfb","BSMC-Ranglisten",sub.join(", "),g)}
  /* BOTM */
  /* BOTM: erscheint, sobald der Spieler eine BOTM-Map gebaut hat oder in einer Rangliste steht */
- var bb=[],bpl=[],btp=btotal(n);BOTMD.forEach(function(x,i){if(same(x.by,n))bb.push(i);var k=bplace(x,n);if(k)bpl.push([i,k,x.top[k-1][1]])});
- if(bb.length||bpl.length||btp){tags.push(["pfo","BOTM-Ranglisten"]);var g2="",sb=[];
-  if(btp||bpl.length){g2+='<div class="pfg">'+(btp?'<div class="chip hi"><span>Gesamt</span><b>Platz '+btp+'</b><span>'+f(BOTMT[btp-1][1])+' Punkte</span></div>':'')+bpl.map(function(p){return '<div class="chip"><span>BOTM #'+(p[0]+1)+'</span><b>Platz '+p[1]+'</b><span>im Cup</span></div>'}).join("")+'</div>';if(btp)sb.push("Gesamt Platz "+btp);else sb.push(bpl.length+(bpl.length>1?" Cup-Platzierungen":" Cup-Platzierung"))}
+ var bb=[],bpl=[];BOTMD.forEach(function(x,i){if(same(x.by,n))bb.push(i);var k=bplace(x,n);if(k)bpl.push([i,k,x.top[k-1][1]])});
+ if(bb.length||bpl.length){tags.push(["pfo","BOTM-Ranglisten"]);var g2="",sb=[];
+  if(bpl.length){g2+='<div class="pfg">'+bpl.map(function(p){return '<div class="chip"><span>BOTM #'+(p[0]+1)+'</span><b>Platz '+p[1]+'</b><span>im Cup</span></div>'}).join("")+'</div>';sb.push(bpl.length+(bpl.length>1?" Cup-Platzierungen":" Cup-Platzierung"))}
   if(bb.length){g2+='<h4>Gebaute Maps ('+bb.length+')</h4><div class="pfm">'+bb.map(function(i){var mn=BOTMD[i].map;return '<button class="pfmb" data-open="b-'+(i+1)+'"><span class="tag">BOTM #'+(i+1)+'</span><span class="pft2">'+(mn==="?"?"Map ?":esc(mn))+'</span></button>'}).join("")+'</div>';sb.push(bb.length+(bb.length>1?" Maps gebaut":" Map gebaut"))}
   body+=pfd("pfo","BOTM-Ranglisten",sb.join(", "),g2)}
  /* Showdown */
@@ -1283,50 +1283,44 @@ function renderM(){
 
 /* BOTM: 14 Editionen, je eine Map, alle gebaut von Beetwinn.
    Eintragen: map = Mapname, mon = Monat, top = [[Spieler, Zeit], ...] (Top 10),
-   BOTMT (in data.js) = Gesamtwertung [[Spieler, Punkte], ...] */
+   BOTMT (Gesamtwertung) wird nicht mehr angezeigt */
 for(var cn in CUPCC)if(!CC[cn])CC[cn]=CUPCC[cn];
-var BOTMN=Math.max.apply(null,BOTMRAW.map(function(r){return r[0]})),btab=0,bme=null,bgp=0;
+var BOTMN=Math.max.apply(null,BOTMRAW.map(function(r){return r[0]})),btab=0,bme=null;
 var BOTMD=[];for(var bi=0;bi<BOTMN;bi++)BOTMD.push({map:"?",mon:"?",by:"",top:[],miss:true});
 BOTMRAW.forEach(function(r){var bc=BOCUP[r[0]];BOTMD[r[0]-1]={map:r[1],mon:"?",at:r[2],by:r[3],uid:r[4],top:Array.isArray(bc)?bc:(bc&&bc.top)||[],cdate:bc&&bc.date||""}});
+/* Startansicht: die neueste BOTM. Für diese Editionen ist nicht mehr bekannt, wer gewonnen hat */
+function btLast(){for(var i=BOTMN;i>0;i--)if(!BOTMD[i-1].miss)return i;return 99}
+btab=btLast();
+var BOGONE={2:1,3:1,4:1};
 function cv(v){return v==null||v===""?"–":typeof v==="number"?(v>=1000?ftm(v):f(v)):String(v)}
 function ftm(ms){if(typeof ms!=="number")return String(ms);var m=Math.floor(ms/60000),s=(ms%60000)/1000,t=s.toFixed(3);return m?m+":"+(s<10?"0":"")+t:t}
 function bnames(){var s=[];function a(n){if(n&&!s.some(function(x){return same(x,n)}))s.push(n)}
- BOTMD.forEach(function(m){a(m.by);m.top.forEach(function(r){a(r[0])})});BOTMT.forEach(function(r){a(r[0])});return s}
+ BOTMD.forEach(function(m){a(m.by);m.top.forEach(function(r){a(r[0])})});return s}
 function bfind(v){v=v.trim().toLowerCase();if(!v)return null;var k=bnames();
  return k.find(function(n){return n.toLowerCase()===v})||k.find(function(n){return n.toLowerCase().indexOf(v)===0})||k.find(function(n){return n.toLowerCase().indexOf(v)>-1})||null}
 function bplace(m,n){for(var i=0;i<m.top.length;i++)if(same(m.top[i][0],n))return i+1;return 0}
-function btotal(n){for(var i=0;i<BOTMT.length;i++)if(same(BOTMT[i][0],n))return i+1;return 0}
 function qrows(n,cols,from){var h="";for(var i=from||1;i<=n;i++){h+='<tr class="'+(i<4?"top t"+i:"")+'"><td class="rk">'+i+'</td><td class="nmc qm">?</td>';for(var c=0;c<cols;c++)h+='<td class="num qm">?</td>';h+='</tr>'}return h}
 function brow(k,n,cells){return '<tr class="'+(bme&&same(n,bme)?"you ":"")+(k<4?"top t"+k:"")+'"><td class="rk">'+k+'</td><td class="nmc" title="'+esc(n)+'">'+cc(n)+plink(n)+''+fw(n)+'</td>'+cells.map(function(c){return '<td class="num">'+esc(String(c))+'</td>'}).join("")+'</tr>'}
 function renderBO(){
- var tb='<button role="tab" data-bt="0" aria-selected="'+(btab===0)+'">Gesamt</button>';
+ var tb='';
  for(var i=1;i<=BOTMN;i++)tb+=BOTMD[i-1].miss?'<button role="tab" class="gone" disabled aria-disabled="true" title="BOTM #'+i+' gibt es nicht">#'+i+'</button>':'<button role="tab" data-bt="'+i+'" aria-selected="'+(btab===i)+'">#'+i+'</button>';
  tb+='<button role="tab" data-bt="99" aria-selected="'+(btab===99)+'">#?</button>';
  $("btabs").innerHTML=tb;
  var bq=$("bq"),m="";
- if(bme){var tp=btotal(bme);m='<div class="chips bsc"><h3>'+cc(bme)+plink(bme)+fw(bme)+'</h3><div class="bcg"><div class="chip t"><b>Gesamt</b><span>'+(tp?"Platz "+tp:"?")+'</span></div>';
+ if(bme){m='<div class="chips bsc"><h3>'+cc(bme)+plink(bme)+fw(bme)+'</h3><div class="bcg">';
   BOTMD.forEach(function(x,i){if(x.miss)return;var k=bplace(x,bme),bt=same(x.by,bme);m+='<button class="chip'+(k||bt?"":" off")+'" data-bt="'+(i+1)+'"><b>#'+(i+1)+'</b><span>'+(k?"Platz "+k:bt?"gebaut":"–")+'</span></button>'});
   m+='</div></div>'}
- else if(bq&&bq.value.trim())m='<p class="miss">Für diesen Namen gibt es noch keine BOTM-Ergebnisse. Die Ranglisten werden noch nachgetragen.</p>';
+ else if(bq&&bq.value.trim())m='<p class="miss">Für diesen Namen gibt es keine BOTM-Ergebnisse.</p>';
  $("bmine").innerHTML=m;
- var open=btab===99?false:btab?!BOTMD[btab-1].top.length:!BOTMT.length,wip=open?'<div class="bwip"><b>?</b><span>'+(btab&&BOTMD[btab-1].miss?'Diese Map ist nicht in der BOTM-Kampagne auf trackmania.io. Infos folgen.':(btab?'Die Cup-Ergebnisse werden noch nachgetragen. Bis dahin steht hier ein Fragezeichen.':'Die Ergebnisse werden noch nachgetragen.'))+'</span></div>':'',h;
- if(btab===0){
-  var rows="";
-  var BPN=Math.max(1,Math.ceil(BOTMT.length/15)),pgh="";bgp=Math.max(0,Math.min(BPN-1,bgp));
-  if(BOTMT.length){var a0=bgp*15,b0=Math.min(BOTMT.length,a0+15);for(var r=a0;r<b0;r++)rows+=brow(r+1,BOTMT[r][0],[f(BOTMT[r][1])]);
-   if(BPN>1){pgh='<nav class="pg" aria-label="Seiten der BOTM-Gesamtwertung"><button class="ar" data-bgp="'+(bgp-1)+'"'+(bgp?"":" disabled")+' aria-label="Vorherige Seite">‹</button><div class="pgn">';
-    for(var p=0;p<BPN;p++)pgh+='<button data-bgp="'+p+'" aria-current="'+(p===bgp)+'" aria-label="Seite '+(p+1)+'">'+(p+1)+'</button>';
-    pgh+='</div><button class="ar" data-bgp="'+(bgp+1)+'"'+(bgp<BPN-1?"":" disabled")+' aria-label="Nächste Seite">›</button></nav><div class="pgi">Platz '+(a0+1)+'–'+b0+' von '+BOTMT.length+'</div>'}}
-  else rows=qrows(15,1);
-  h=wip+'<h2>Aktuelle Gesamtwertung'+(BOTMT.length?", alle "+BOTMT.length+" Spieler":"")+'</h2><div class="box" id="bgw"><table class="ft"><thead><tr><th>Platz</th><th>Spieler</th><th class="num">Punkte'+inf("Summe der Punkte aus allen BOTM-Maps. Daraus ergibt sich dein Gesamtrang.")+'</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+pgh;
- }else if(btab===99){
+ var h;
+ if(btab===99){
   h='<div class="soon"><b>'+(BOTMN+1)+'</b><span class="sbig">BOTM #'+(BOTMN+1)+' erscheint im Jahr 2046.</span><br>Die Map und ihre Rangliste erscheinen hier, sobald sie da ist.</div>';
  }else{
-  var x=BOTMD[btab-1],rw="";
+  var x=BOTMD[btab-1],rw="",gone=!x.top.length&&BOGONE[btab],wip=x.top.length||gone?'':'<div class="bwip"><b>?</b><span>Die Cup-Ergebnisse werden noch nachgetragen. Bis dahin steht hier ein Fragezeichen.</span></div>';
   x.top.slice(0,10).forEach(function(r,i){rw+=crow(i+1,r,bme)});
   if(!x.top.length)rw=qrows(10,1);
-  h=wip+'<h2>BOTM #'+btab+(x.map!=="?"?' <button class="bmn" data-open="b-'+btab+'" title="Map-Infos öffnen">'+esc(x.map)+' ›</button>':'')+'</h2><div class="bmi"><div><span>Autorenzeit</span><b>'+(x.at?ftm(x.at):"?")+'</b></div><div><span>Gebaut von</span><b>'+plink(x.by)+fw(x.by)+'</b></div><div><span>Cup</span><b>'+(x.cdate?esc(x.cdate):x.top.length?"gespielt":"folgt")+'</b></div></div><h3 class="cuph">Cup-Ergebnisse'+(x.cdate?" ("+esc(x.cdate)+")":"")+inf("So läuft der Cup: Die Map wird live im Stream Runde für Runde gefahren. In jeder Runde sammelt man Punkte. Wer genug Punkte hat, wird Finalist, und wer als Finalist eine Runde gewinnt, ist Gewinner. Alle anderen stehen mit ihren gesammelten Punkten in der Liste. So sah die Top 10 am Ende des Cups aus.")+'</h3>'+
-  '<div class="box"><table class="ft"><thead><tr><th>Platz</th><th>Spieler</th><th class="num">Ergebnis</th></tr></thead><tbody>'+rw+'</tbody></table></div><p class="note">Hier zählen die Cup-Ergebnisse auf dieser Map, nicht das spätere Leaderboard.'+(x.uid?' <a class="pa" href="https://trackmania.io/#/leaderboard/'+esc(x.uid)+'" target="_blank" rel="noopener">Heutiges Leaderboard auf trackmania.io</a>':'')+'</p>';
+  h=wip+'<h2>BOTM #'+btab+(x.map!=="?"?' <button class="bmn" data-open="b-'+btab+'" title="Map-Infos öffnen">'+esc(x.map)+' ›</button>':'')+'</h2><div class="bmi"><div><span>Autorenzeit</span><b>'+(x.at?ftm(x.at):"?")+'</b></div><div><span>Gebaut von</span><b>'+plink(x.by)+fw(x.by)+'</b></div><div><span>Cup</span><b>'+(x.cdate?esc(x.cdate):x.top.length||gone?"gespielt":"folgt")+'</b></div></div>'+(gone?'<div class="bwip"><span>Zu BOTM #'+btab+' haben wir leider keine Informationen mehr, wer gewonnen hat.</span></div>'+(x.uid?'<p class="note"><a class="pa" href="https://trackmania.io/#/leaderboard/'+esc(x.uid)+'" target="_blank" rel="noopener">Heutiges Leaderboard auf trackmania.io</a></p>':''):'<h3 class="cuph">Cup-Ergebnisse'+(x.cdate?" ("+esc(x.cdate)+")":"")+inf("So läuft der Cup: Die Map wird live im Stream Runde für Runde gefahren. In jeder Runde sammelt man Punkte. Wer genug Punkte hat, wird Finalist, und wer als Finalist eine Runde gewinnt, ist Gewinner. Alle anderen stehen mit ihren gesammelten Punkten in der Liste. So sah die Top 10 am Ende des Cups aus.")+'</h3>'+
+  '<div class="box"><table class="ft"><thead><tr><th>Platz</th><th>Spieler</th><th class="num">Ergebnis</th></tr></thead><tbody>'+rw+'</tbody></table></div><p class="note">Hier zählen die Cup-Ergebnisse auf dieser Map, nicht das spätere Leaderboard.'+(x.uid?' <a class="pa" href="https://trackmania.io/#/leaderboard/'+esc(x.uid)+'" target="_blank" rel="noopener">Heutiges Leaderboard auf trackmania.io</a>':'')+'</p>');
  }
  $("bview").innerHTML=h;
 }
@@ -1350,7 +1344,7 @@ function rate(k,v){mine[k]=v;try{localStorage.setItem("bsmc-r",JSON.stringify(mi
 window.addEventListener("hashchange",fromHash);
 q.addEventListener("input",function(){me=find(q.value);if(me)gp=pageOf(me);renderB()});
 $("x").addEventListener("click",function(){q.value="";me=null;renderB();q.focus()});
-var bqi=$("bq");bqi.addEventListener("input",function(){bme=bfind(bqi.value);var k=bme?btotal(bme):0;if(k)bgp=Math.floor((k-1)/15);renderBO()});
+var bqi=$("bq");bqi.addEventListener("input",function(){bme=bfind(bqi.value);renderBO()});
 $("bx").addEventListener("click",function(){bqi.value="";bme=null;renderBO();bqi.focus()});
 $("bnames").innerHTML=bnames().map(function(n){return '<option value="'+esc(n)+'">'}).join("");
 sq.addEventListener("input",function(){sme=sfind(sq.value);if(sme)sgp=sdPageOf(sme);renderS()});
@@ -1361,8 +1355,7 @@ document.addEventListener("click",function(e){var t=e.target;
  var cfb=t.closest("[data-cf]");if(cfb){cf=cfb.dataset.cf;var sc=document.querySelector(".dl.club");var y0=sc?sc.scrollTop:0;renderM();var sc2=document.querySelector(".dl.club");if(sc2)sc2.scrollTop=y0;return}
  var po=t.closest("[data-pfo]");if(po){var d=document.querySelector('.pf details[data-e="'+po.dataset.pfo+'"]');if(d){d.open=true;op[po.dataset.pfo]=true;d.scrollIntoView({block:"nearest",behavior:"smooth"})}return}
  var pb=t.closest("[data-p]");if(pb){e.preventDefault();if(pp===pb.dataset.p)return;mpush();pp=pb.dataset.p;om=null;renderM();return}
- var bpg=t.closest("[data-bgp]");if(bpg){if(bpg.disabled)return;bgp=+bpg.dataset.bgp;renderBO();var bw=$("bgw");if(bw)bw.scrollIntoView({block:"nearest"});return}
- var bt=t.closest("[data-bt]");if(bt){btab=+bt.dataset.bt;if(btab>0&&btab<=BOTMN&&BOTMD[btab-1].miss)btab=0;if(bt.closest(".ov")){om=null;pp=null;MST=[];renderM();go(2);return}renderBO();if(bt.closest(".bgrid,#bmine"))window.scrollTo({top:0,behavior:"smooth"});return}
+ var bt=t.closest("[data-bt]");if(bt){btab=+bt.dataset.bt;if(btab>0&&btab<=BOTMN&&BOTMD[btab-1].miss)btab=btLast();if(bt.closest(".ov")){om=null;pp=null;MST=[];renderM();go(2);return}renderBO();if(bt.closest(".bgrid,#bmine"))window.scrollTo({top:0,behavior:"smooth"});return}
  var g=t.closest("[data-go]");if(g){if(g.dataset.tab)tab=+g.dataset.tab;if(g.dataset.rate)op.b0=true;go(+g.dataset.go);return}
  if(t.closest("[data-focus]")){q.focus();return}
  if(t.closest("[data-rate]")){op.b0=true;tab=0;renderB();var r=$("rate");if(r)r.scrollIntoView({behavior:"smooth"});return}
